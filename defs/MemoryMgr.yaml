@@ -1097,3 +1097,16 @@
     name: InitZone68K
     executor_raw: true
     trap: 0xA019
+
+# ####
+# The Virtual Memory Manager's calls (Inside Macintosh: Memory, chapter 3):
+# selector in D0 (HoldMemory 0, UnholdMemory 1, LockMemory 2, UnlockMemory
+# 3, LockMemoryContiguous 4, GetPhysical 5), address or table in A0, count
+# in A1, result in D0.  GetPhysical comes through _MemoryDispatchA0Result
+# (0xA15C) and also returns its entry count in A0, which one declared
+# function cannot express, so Executor takes the whole trap raw.
+- only-for: Executor
+  function:
+    name: MemoryDispatch
+    executor_raw: true
+    trap: 0xA05C
